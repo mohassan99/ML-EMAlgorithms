@@ -2,7 +2,7 @@
 
 Expectation-Maximization algorithm implemented from scratch in Python/NumPy — applied to two domains: latent topic modeling over text/code data, and Gaussian Mixture Model image segmentation.
 
-**[Topic Model Notebook](Assignments/EMTopicModel.ipynb)** · **[Segmentation Notebook](Assignments/EMSegmentation.ipynb)** · Part of [Machine-Learning-in-Python](https://github.com/mohassan99/Machine-Learning-in-Python) · UIUC MCS-DS
+**[Topic Model Notebook](Assignments/EMTopicModel.ipynb)** · **[Segmentation Notebook](Assignments/EMSegmentation.ipynb)** · Part of [Machine-Learning-in-Python](https://github.com/mohassan99/Machine-Learning-in-Python)
 
 ---
 
@@ -43,6 +43,3 @@ Output: K segments, each corresponding to a distinct pixel intensity cluster —
 
 ## Skills demonstrated
 `Python` · `NumPy` · `Expectation-Maximization` · `Topic Modeling` · `Gaussian Mixture Models` · `Unsupervised Learning` · `Probabilistic ML` · `Member Segmentation` · `Feature Engineering`
-
-## Course
-Applied Machine Learning · University of Illinois Urbana-Champaign · MCS-DS (School of Engineering)
