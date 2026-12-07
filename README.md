@@ -23,7 +23,7 @@ All computation is in log space to avoid underflow.
 Fits a K-component GMM to pixel RGB values, then recolors each pixel with the mean of its most likely component. Images are segmented into 10, 20 and 50 segments.
 
 - **E-step:** squared distances from each pixel to each component mean, converted to log responsibilities.
-- **M-step:** updated mixing weights and component means (shared fixed covariance).
+- **M-step:** updated mixing weights and component means (covariance fixed to the identity).
 - Initialization uses random pixels or k-means.
 
 ---
