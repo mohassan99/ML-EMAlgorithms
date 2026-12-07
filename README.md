@@ -1,45 +1,32 @@
 # EM Algorithm: Topic Modeling and Image Segmentation
 
-Expectation-Maximization algorithm implemented from scratch in Python/NumPy — applied to two domains: latent topic modeling over text/code data, and Gaussian Mixture Model image segmentation.
+The Expectation-Maximization (EM) algorithm implemented from scratch in Python/NumPy for two problems: a multinomial mixture topic model over a document-word count matrix, and a Gaussian mixture model (GMM) for segmenting images by pixel color.
 
-**[Topic Model Notebook](Assignments/EMTopicModel.ipynb)** · **[Segmentation Notebook](Assignments/EMSegmentation.ipynb)** · Part of [Machine-Learning-in-Python](https://github.com/mohassan99/Machine-Learning-in-Python)
+**[Topic Model Notebook](EMTopicModel.ipynb)** · **[Segmentation Notebook](EMSegmentation.ipynb)** · Part of [Machine-Learning-in-Python](https://github.com/mohassan99/Machine-Learning-in-Python)
 
----
-
-## What this demonstrates
-
-The EM algorithm is a general-purpose approach for maximum likelihood estimation when the data has latent (unobserved) structure. Two implementations:
-
-### W10 — EM for Topic Modeling
-Unsupervised discovery of latent topics from a corpus of documents (or, equivalently, from a collection of coded records like ICD claims).
-
-**E-step:** compute the posterior probability that each document belongs to each topic, given current topic-word distributions.
-**M-step:** update topic-word distributions by re-weighting word counts by the posterior topic assignments.
-
-Iterates until convergence. Output: K topics, each a distribution over vocabulary; each document represented as a mixture of topics.
-
-This is the probabilistic foundation underlying the CONTENT readmission model (see [DL4Health-CONTENT-Readmission](https://github.com/mohassan99/DL4Health-CONTENT-Readmission)) — where ICD/procedure codes play the role of "words" and patient records play the role of "documents."
-
-### W11 — EM for Gaussian Mixture Models (Image Segmentation)
-Fits a K-component Gaussian Mixture Model to pixel intensity data.
-
-**E-step:** compute posterior probability that each pixel belongs to each Gaussian component.
-**M-step:** update component means, covariances, and mixing weights using the posterior responsibilities.
-
-Output: K segments, each corresponding to a distinct pixel intensity cluster — used here for image segmentation, but directly analogous to member cohort segmentation in healthcare.
+Notebook outputs are cleared and the datasets and images are not included, so the notebooks will not run end to end without supplying them.
 
 ---
 
-## Relevance to healthcare payer ML
+## Topic model
 
-| Use case | How EM applies |
-|---|---|
-| **Member segmentation** | GMM over claims features discovers natural utilization cohorts without labels |
-| **Claims-based feature engineering** | Topic model over ICD/CPT codes produces low-dimensional member representations for downstream risk models |
-| **Readmission / risk model inputs** | Topic distributions as features — the CONTENT model architecture |
-| **Population health stratification** | Unsupervised cohort discovery for targeted care management programs |
+Clusters 1,500 documents (the NIPS bag-of-words collection from the UCI repository, 12,419-word vocabulary) into 30 topics.
+
+- **E-step:** log posterior probability of each topic for each document, normalized with `logsumexp`.
+- **M-step:** topic-word probabilities re-estimated from posterior-weighted word counts (with a small epsilon for numerical stability), and topic priors from the average posterior.
+- The notebook plots topic frequencies and tabulates the 10 highest-probability words per topic.
+
+All computation is in log space to avoid underflow.
+
+## Image segmentation
+
+Fits a K-component GMM to pixel RGB values, then recolors each pixel with the mean of its most likely component. Images are segmented into 10, 20 and 50 segments.
+
+- **E-step:** squared distances from each pixel to each component mean, converted to log responsibilities.
+- **M-step:** updated mixing weights and component means (shared fixed covariance).
+- Initialization uses random pixels or k-means.
 
 ---
 
 ## Skills demonstrated
-`Python` · `NumPy` · `Expectation-Maximization` · `Topic Modeling` · `Gaussian Mixture Models` · `Unsupervised Learning` · `Probabilistic ML` · `Member Segmentation` · `Feature Engineering`
+`Python` · `NumPy` · `Expectation-Maximization` · `Topic Modeling` · `Gaussian Mixture Models` · `Unsupervised Learning` · `Numerical Stability`
